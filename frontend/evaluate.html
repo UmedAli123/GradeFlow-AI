@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GradeFlow AI - Evaluate Answer</title>
+    <link rel="stylesheet" href="static/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="logo">
+            <i class="fas fa-brain"></i>
+            Grade<span>Flow</span>
+        </a>
+        <div class="nav-links">
+            <a href="index.html">Dashboard</a>
+            <a href="evaluate.html" class="active">Evaluate</a>
+            <a href="dataset.html">Dataset</a>
+        </div>
+    </nav>
+
+    <main>
+        <div class="dashboard-grid">
+            <section class="glass-card">
+                <h2><i class="fas fa-pen-nib"></i> Evaluation Studio</h2>
+                <p>Input your benchmark answer and the student's response to calculate a precise semantic score.</p>
+                
+                <form id="eval-form">
+                    <div class="form-group">
+                        <label for="question">The Question</label>
+                        <input type="text" id="question" required placeholder="e.g. Describe the process of cellular respiration.">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="model_answer">Benchmark Answer (Model)</label>
+                        <textarea id="model_answer" rows="3" required placeholder="Enter the ideal academic answer..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="student_answer">Student's Response</label>
+                        <textarea id="student_answer" rows="3" required placeholder="Paste the student's submission here..."></textarea>
+                    </div>
+                    
+                    <div style="display: flex; gap: 1.5rem; margin-bottom: 1rem;">
+                        <div class="form-group" style="flex: 1;">
+                            <label for="total_marks">Total Weightage</label>
+                            <input type="number" id="total_marks" value="5" min="1" step="0.5" required>
+                        </div>
+                        <div class="form-group" style="flex: 1;">
+                            <label for="model_type">AI Engine</label>
+                            <select id="model_type">
+                                <option value="Neural">Neural (SBERT Transformers)</option>
+                                <option value="Rule-Based">Rule-Based (NLP Key-Matching)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn" id="eval-btn">
+                        <i class="fas fa-magic"></i> Evaluate Now
+                    </button>
+                    <div class="loader" id="eval-loader"></div>
+                </form>
+
+                <div class="results-card" id="results-card">
+                    <h3 style="margin-bottom: 1.5rem; color: var(--success-color); font-size: 1.5rem;">
+                        <i class="fas fa-check-circle"></i> Assessment Complete
+                    </h3>
+                    <div class="results-grid">
+                        <div class="result-item">
+                            <p style="font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px;">Predicted Grade</p>
+                            <div class="result-value" id="res-marks">--/--</div>
+                        </div>
+                        <div class="result-item">
+                            <p style="font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px;">Semantic Similarity</p>
+                            <div class="result-value" id="res-sim">--%</div>
+                        </div>
+                        <div class="result-item" style="grid-column: 1 / -1;">
+                            <p style="font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px;">AI Feedback</p>
+                            <div class="result-value" id="res-feedback" style="font-size: 1.4rem; margin-top: 1rem; -webkit-text-fill-color: var(--text-primary);">--</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="static/main.js"></script>
+</body>
+</html>

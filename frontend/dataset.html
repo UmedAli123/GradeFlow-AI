@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GradeFlow AI - Dataset Management</title>
+    <link rel="stylesheet" href="static/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <nav>
+        <a href="index.html" class="logo">
+            <i class="fas fa-brain"></i>
+            Grade<span>Flow</span>
+        </a>
+        <div class="nav-links">
+            <a href="index.html">Dashboard</a>
+            <a href="evaluate.html">Evaluate</a>
+            <a href="dataset.html" class="active">Dataset</a>
+        </div>
+    </nav>
+
+    <main>
+        <div class="dashboard-grid">
+            <section class="glass-card">
+                <h2><i class="fas fa-cloud-upload-alt"></i> Data Center</h2>
+                <p>Ingest bulk evaluation data via CSV. Ensure columns include: questions, model_answer, student_answer, teacher_marks, total_marks.</p>
+                
+                <form id="upload-form" style="margin-top: 2rem;">
+                    <div class="form-group" style="border: 2px dashed var(--card-border); padding: 3rem; border-radius: 20px; text-align: center; background: rgba(255,255,255,0.01);">
+                        <i class="fas fa-file-csv" style="font-size: 3rem; color: var(--accent-color); margin-bottom: 1.5rem; display: block;"></i>
+                        <input type="file" id="dataset_file" accept=".csv" required style="display: none;">
+                        <label for="dataset_file" class="btn btn-secondary" style="display: inline-flex; cursor: pointer;">
+                            <i class="fas fa-search"></i> Browse Files
+                        </label>
+                        <p id="file-name" style="margin-top: 1rem; font-size: 0.9rem; margin-bottom: 0;">No file selected</p>
+                    </div>
+                    <button type="submit" class="btn" id="upload-btn" style="width: 100%; justify-content: center; margin-top: 1.5rem;">
+                        <i class="fas fa-sync"></i> Process and Sync Data
+                    </button>
+                    <div class="loader" id="upload-loader"></div>
+                </form>
+                <div id="upload-message" style="margin-top: 1.5rem; font-weight: 500; text-align: center;"></div>
+            </section>
+
+            <section class="glass-card" id="dataset-preview-section" style="display: none;">
+                <div class="section-header">
+                    <h2><i class="fas fa-table"></i> Dataset Insight</h2>
+                    <span class="badge badge-neural" id="record-count">0 Records</span>
+                </div>
+                <div class="table-container">
+                    <table id="dataset-table">
+                        <thead>
+                            <tr>
+                                <th>Question</th>
+                                <th>Model Answer</th>
+                                <th>Student Answer</th>
+                                <th>T. Marks</th>
+                                <th>Tot. Marks</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dataset-body">
+                            <!-- Populated via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="static/main.js"></script>
+    <script>
+        // Update file name on selection
+        document.getElementById('dataset_file').addEventListener('change', function(e) {
+            const fileName = e.target.files[0] ? e.target.files[0].name : 'No file selected';
+            document.getElementById('file-name').textContent = fileName;
+        });
+    </script>
+</body>
+</html>
